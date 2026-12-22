@@ -19,7 +19,7 @@ if(!fr){document.documentElement.lang='en';say.textContent='Opening…';}
 function closed(){say.textContent=fr?'Le site est fermé pour le moment. Laisse cette page ouverte : elle s’ouvrira toute seule dès son retour.':'The site is closed right now. Leave this page open: it will open by itself as soon as it is back.';setTimeout(go,10000);}
 function go(){
   fetch('link.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(x){
-    var url=x.trim();if(!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url))return closed();
+    var url=x.split('\n')[0].trim();if(!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url))return closed();
     // The site's own icon answers only while the site is really open.
     var i=new Image(),done=false,end=function(ok){if(done)return;done=true;ok?location.replace(url+'/'):closed();};
     i.onload=function(){end(true);};i.onerror=function(){end(false);};setTimeout(function(){end(false);},8000);i.src=url+'/icon.svg?'+Date.now();
