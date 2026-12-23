@@ -3,27 +3,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Campus Notes</title>
 <meta name="description" content="Notes de cours partagées entre étudiants.">
-<meta name="robots" content="noindex">
-<link rel="icon" href="data:,">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="destination" content="https://campus-notes-assas.vercel.app/">
+<meta http-equiv="refresh" content="0; url=https://campus-notes-assas.vercel.app/">
+<link rel="canonical" href="https://campus-notes-assas.vercel.app/"><link rel="icon" href="data:,">
 <style>
 :root{color-scheme:light dark}
 body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.55 system-ui,sans-serif;background:light-dark(#fcfcfc,#111214);color:light-dark(#15171a,#ececee)}
 main{max-width:30rem;padding:2rem;text-align:center}
 h1{font:500 2rem/1.2 Georgia,serif;margin:0 0 .75rem}
-p{margin:0;color:light-dark(#5c6168,#a0a4ab)}
-</style></head><body><main><h1>Campus Notes</h1><p id="say" role="status">Ouverture…</p><noscript><p>Active JavaScript pour ouvrir le site.</p></noscript></main>
-<script>
-// Forwards to the temporary address in link.txt, which share.cmd renews. Only that kind of address is ever followed.
-var fr=/^fr/i.test(navigator.language),say=document.getElementById('say');
-if(!fr){document.documentElement.lang='en';say.textContent='Opening…';}
-function closed(){say.textContent=fr?'Le site est fermé pour le moment. Laisse cette page ouverte : elle s’ouvrira toute seule dès son retour.':'The site is closed right now. Leave this page open: it will open by itself as soon as it is back.';setTimeout(go,10000);}
-function go(){
-  fetch('link.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(x){
-    var url=x.split('\n')[0].trim();if(!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(url))return closed();
-    // The site's own icon answers only while the site is really open.
-    var i=new Image(),done=false,end=function(ok){if(done)return;done=true;ok?location.replace(url+'/'):closed();};
-    i.onload=function(){end(true);};i.onerror=function(){end(false);};setTimeout(function(){end(false);},8000);i.src=url+'/icon.svg?'+Date.now();
-  }).catch(closed);
-}
-go();
-</script></body></html>
+a{color:light-dark(#1f3a68,#a9c1ea)}
+</style></head><body><main><h1>Campus Notes</h1><p><a href="https://campus-notes-assas.vercel.app/">Ouvrir le site <span lang="en">/ Open the site</span></a></p></main>
+<script>location.replace("https://campus-notes-assas.vercel.app/");</script></body></html>

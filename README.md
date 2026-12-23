@@ -1,3 +1,3 @@
 # Campus Notes, short link
 
-Forwards to the current temporary address of the site. `link.txt` is renewed by `share.cmd`.
+Leads to https://campus-notes-assas.vercel.app/, and only there.
